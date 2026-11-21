@@ -1,16 +1,16 @@
 # ChatBot
-
-Chat de desktop em Java Swing com personagens e respostas faladas. O backend em Python usa Gemini para gerar o texto e `edge-tts` para sintetizar a voz.
+ - Utiliza API Google Gemini como cerebro para respostas;
+ - Utiliza API Cloudflare para tratar imagens.
 
 ## Como rodar no Windows
 
-Você precisa de **Python 3.13**, **JDK 25**, acesso à internet e uma chave da API do Gemini.
+Você precisa de **Python 3.13**, **JDK 25**, acesso à internet e uma chave da API do Gemini e API Cloudflare.
 
 1. Na raiz do projeto, rode no PowerShell:
 
    ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   python -m venv venv
+   .\venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 
 2. Crie `src/backend/python/.env` com a chave do Gemini. As duas variáveis da Cloudflare são opcionais e servem para o botão **Gerar imagem falando**.
@@ -23,9 +23,7 @@ Você precisa de **Python 3.13**, **JDK 25**, acesso à internet e uma chave da 
 
    Para usar a geração de imagens, tire o `#` das duas linhas da Cloudflare e preencha os valores. Guarde as chaves no `.env` local.
 
-3. Inicie o backend na raiz do projeto e deixe o terminal aberto:
-
-   ```powershell
+3. Inicie o programa rodando a Main do Java
    .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir src/backend/python --env-file src/backend/python/.env --reload
    ```
 
