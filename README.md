@@ -23,8 +23,4 @@ Você precisa de **Python 3.13**, **JDK 25**, acesso à internet e uma chave da 
 
    Para usar a geração de imagens, tire o `#` das duas linhas da Cloudflare e preencha os valores. Guarde as chaves no `.env` local.
 
-3. Inicie o programa rodando a Main do Java
-   .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir src/backend/python --env-file src/backend/python/.env --reload
-   ```
-
-4. No IntelliJ, abra o `pom.xml` como projeto Maven, selecione o **JDK 25** e execute `src/frontend/java/Main.java` com a raiz do projeto como diretório de trabalho.
+3. Abra o `pom.xml` como projeto Maven, selecione o **JDK 25** e execute `src/frontend/java/Main.java` com a raiz do projeto como diretório de trabalho.
