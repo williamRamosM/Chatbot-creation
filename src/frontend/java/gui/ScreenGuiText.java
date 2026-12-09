@@ -12,6 +12,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class ScreenGuiText extends JFrame {
@@ -25,6 +26,8 @@ public class ScreenGuiText extends JFrame {
     private int mouseX;
     private int mouseY;
     private final CharacterProfile activeProfile;
+
+    private int cont = 0;
 
     private record AvatarImages(BufferedImage resting, BufferedImage speaking) {
     }
@@ -58,8 +61,10 @@ public class ScreenGuiText extends JFrame {
             @Override
             public void keyPressed(KeyEvent e) {
                 if(e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                    compilarMensagem("saindo [mande uma mensagem bem curta!]");
-                    exit();
+                    cont++;
+                    if(cont == 1){
+                        compilarMensagem("tchau!");
+                    }
                 }
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     e.consume();
@@ -146,6 +151,7 @@ public class ScreenGuiText extends JFrame {
             }
         }.execute();
     }
+
     private void compilarMensagem(String mensagem) {
 
         SwingWorker <Void, Void> worker = new  SwingWorker<>() {
@@ -163,6 +169,7 @@ public class ScreenGuiText extends JFrame {
             @Override
             protected void done() {
                 System.out.println("System > Mensagem processada com sucesso!");
+                exit();
             }
         };
         worker.execute();
@@ -172,13 +179,14 @@ public class ScreenGuiText extends JFrame {
         SwingWorker <Void, Void> worker = new  SwingWorker<>() {
             @Override
             protected Void doInBackground() throws InterruptedException {
-                Thread.sleep(12000);
+                Thread.sleep(1200);
                 return null;
             }
             @Override
             protected void done() {
-                System.out.println("System > Saindo...");
-                System.exit(0);
+                System.out.println("System > Saindo para o menu");
+                dispose();
+                SwingUtilities.invokeLater(ScreenGuiCharacter::new);
             }
         };
         worker.execute();
