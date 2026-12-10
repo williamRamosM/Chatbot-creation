@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="chatbot">
+    <output-path>$PROJECT_DIR$/out/artifacts/chatbot</output-path>
+    <root id="archive" name="chatbot.jar">
+      <element id="directory" name="META-INF">
+        <element id="file-copy" path="$PROJECT_DIR$/.idea/META-INF/MANIFEST.MF" />
+      </element>
+    </root>
+  </artifact>
+</component>

@@ -63,7 +63,7 @@ public class ScreenGuiText extends JFrame {
                 if(e.getKeyCode() == KeyEvent.VK_ESCAPE) {
                     cont++;
                     if(cont == 1){
-                        compilarMensagem("tchau!");
+                        compilarMensagemSaida("tchau!");
                     }
                 }
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
@@ -105,9 +105,11 @@ public class ScreenGuiText extends JFrame {
         });
         getContentPane().add(chat);
         setVisible(true);
+
         if (activeProfile != null && activeProfile.imagePath() != null && !activeProfile.imagePath().isBlank()) {
             loadAvatar(activeProfile, chat);
         }
+        compilarMensagem("De boas vindas e informando que o usuário pode apertar ESC para voltar ao menu");
     }
 
     private void loadAvatar(CharacterProfile profile, JTextArea chat) {
@@ -169,6 +171,28 @@ public class ScreenGuiText extends JFrame {
             @Override
             protected void done() {
                 System.out.println("System > Mensagem processada com sucesso!");
+            }
+        };
+        worker.execute();
+    }
+
+    private void compilarMensagemSaida(String mensagem) {
+
+        SwingWorker <Void, Void> worker = new  SwingWorker<>() {
+            @Override
+            protected Void doInBackground() {
+                try {
+                    ChatResponse chatResponse = message.enviarMensagem(mensagem, activeProfile);
+                    System.out.println("System > " + chatResponse.getTextResponse());
+                    audio.tocarAudio(chatResponse.getAudioUrl());
+                } catch (Exception ex) {
+                    throw new RuntimeException(ex);
+                }
+                return null;
+            }
+            @Override
+            protected void done() {
+                System.out.println("System > Mensagem processada com sucesso e saindo!");
                 exit();
             }
         };
@@ -191,4 +215,5 @@ public class ScreenGuiText extends JFrame {
         };
         worker.execute();
     }
+
 }
